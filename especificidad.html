@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Niveles de Especificidad</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <style>
+        .caja1 {
+            background-color: #06B6D4;
+            min-height: 147px;
+            min-width: 300px;
+        }
+
+        .caja2 {
+            background-color: #6366F1;
+            max-height: 300px;
+        }
+
+        .caja3 {
+            background-color: #38BDF8;
+            height: 300px;
+        }
+
+        .caja4 {
+            background-color: #94A3B8;
+            height: 300px;
+        }
+
+        @media (min-width: 768px) and (max-width: 1200px) {
+            .caja4 {
+                display: none;
+            }
+        }
+
+        .caja5 {
+            background-color: #06B6D4;
+            height: 300px;
+        }
+
+        .caja6 {
+            background-color: #6366F1;
+            height: 300px;
+        }
+
+        .caja7 {
+            background-color: #F59E0B;
+            height: 300px;
+        }
+
+        .caja8 {
+            background-color: #EC4899;
+            height: 300px;
+        }
+
+        .caja9 {
+            background-color: #EF4444;
+            height: 300px;
+        }
+
+        .caja10 {
+            background-color: #A855F7;
+            height: 300px;
+        }
+
+        .caja11 {
+            background-color: #8B5CF6;
+            height: 300px;
+        }
+
+        .botones {
+            margin: 15px;
+        }
+
+        .contenedor-botones {
+            display: flex;
+            flex-direction: row;
+            gap: 15px;
+            align-items: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <nav class="navbar navbar-expand-xl p-3 caja1">
+                <div class="d-flex align-items-center">
+                    <img src="./img/logo_especificidad.webp" width="100px" class="imagen" alt="">
+                    <h1 style="color: aliceblue;" class="m-0 ms-2">Niveles de Especificidad</h1>
+                </div>
+                <div class="container-fluid justify-content-start">
+                    <button class="navbar-toggler bg-light my-2" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#menuCSS" aria-control="menuCSS" aria-expanded="false"
+                        aria-label="abrir menu"><span class="navbar-toggler-icon"></span></button>
+                    <div class="collapse navbar-collapse justify-content-start flex-wrap gap-2 my-2 " id="menuCSS">
+                        <div class="botones d-flex gap-4 justify-content-start align-items-right">
+                            <div class="contenedor-botones flex-wrap" id="menuNav">
+                                <a href="index.html" class="btn btn-outline-light">
+                                    Estructura y Sintaxis
+                                    <img src="./img/icono_ Estructura_sintaxis2.webp" alt="icono" width="30px">
+                                </a>
+                                <a href="#" class="btn btn-light" style="border: solid 1px white;">
+                                    Niveles de Especificidad
+                                    <img src="./img/Icono_Niveles_de_Especificidad2.webp" alt="icono" width="30px">
+                                </a>
+                                <a href="pseudo.html" class="btn btn-outline-light">
+                                    Pseudo Clases y Elementos
+                                    <img src="./img/Icono_Pseudo_Clases_y_Pseudo_Elementos2.webp" alt="icono"
+                                        width="30px">
+                                </a>
+                                <a href="#" class="btn btn-outline-light">
+                                    Box Model
+                                    <img src="./img/Icono_Box_Model2.webp" alt="icono" width="30px">
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+            <header class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 col-xxl-12 caja2">
+                <img src="./img/header_especificidad.webp" alt="" height="100%" width="100%">
+            </header>
+            <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 caja3 p-3 overflow-auto">
+                <h4 class="mb-2">¿Qué es la Especificidad?</h4>
+                <p class="mb-2">Sistema que usa el navegador para resolver conflictos cuando varias reglas CSS apuntan al mismo elemento.</p>
+                <div class="bg-dark p-2 rounded text-center my-2 border">
+                    <span class="text-info">Fórmula: [ Inline, ID, Clase, Etiqueta ]</span>
+                </div>
+                <p class="mb-0">Contador de 4 dígitos: <code style="color: #52EC3F" class="bg-dark p-1 rounded">(0, 0, 0, 0)</code></p>
+            </div>
+            <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-4 col-xxl-4 caja4">
+                <img src="./img/img-especificidad.webp" alt="" height="100%" width="100%">
+            </div>
+            <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 col-xxl-4 caja5 p-3 overflow-auto">
+                <h4 class="mb-2">Nivel 1: Etiquetas (1 Pt)</h4>
+                <p class="mb-2">Selectores más débiles. Afectan a la etiqueta directamente o a fragmentos específicos.</p>
+                <p class="mb-1"><strong>Ejemplos:</strong></p>
+                <div class="bg-dark p-2 rounded">
+                    <code style="color: #52EC3F">h1, p, div, ::before, ::after</code>
+                </div>
+            </div>
+            <div class="col-6 col-sm-6 col-md-12 col-lg-12 col-xl-6 col-xxl-6 caja6 p-3 overflow-auto">
+                <h4 class="mb-2">Nivel 2: Clases (10 Pts)</h4>
+                <p class="mb-2">Selección por grupos, estados o atributos HTML.</p>
+                <p class="mb-1"><strong>Ejemplos:</strong></p>
+                <div class="bg-dark p-2 rounded">
+                    <code style="color: #52EC3F">.mi-clase, :hover, :focus, [type="text"]</code>
+                </div>
+            </div>
+            <div class="col-6 col-sm-6 col-md-6 col-lg-6 col-xl-6 col-xxl-6 caja7 p-3 overflow-auto">
+                <h4 class="mb-2">Nivel 3: Identificadores / IDs (100 Pts)</h4>
+                <p class="mb-2">Selectores únicos de alta prioridad.</p>
+                <p class="mb-1"><strong>Ejemplos:</strong></p>
+                <div class="bg-dark p-2 rounded">
+                    <code style="color: #52EC3F">#header, #btn-submit, #modal-principal</code>
+                </div>
+            </div>
+            <div class="col-6 col-sm-6 col-md-6 col-lg-6 col-xl-3 col-xxl-3 caja8 p-3 overflow-auto">
+                <h4 class="mb-2">Nivel 4: Inline (1000 Pts)</h4>
+                <p class="mb-2">Estilos escritos en la etiqueta HTML mediante el atributo <code style="color: #52EC3F;">style=""</code>.</p>
+                <div class="bg-dark p-2 rounded">
+                    <code style="color: #52EC3F">&lt;p style="color: red;"&gt;</code>
+                </div>
+            </div>
+            <div class="col-6 col-sm-6 col-md-6 col-lg-6 col-xl-3 col-xxl-3 caja9 p-3 overflow-auto">
+                <h4 class="mb-2">Peso Cero (0 Pts)</h4>
+                <p class="mb-2">Elementos que afectan el flujo pero no suman puntos.</p>
+                <div class="bg-dark p-2 rounded mb-1">
+                    <code style="color: #52EC3F">* (Universal)</code>
+                </div>
+                <div class="bg-dark p-2 rounded">
+                    <code style="color: #52EC3F">>, +, ~, :where()</code>
+                </div>
+            </div>
+            <div class="col-6 col-sm-6 col-md-6 col-lg-6 col-xl-3 col-xxl-3 caja10 p-3 overflow-auto">
+                <h4 class="mb-2">Cascada y Pseudo-clases</h4>
+                <p class="mb-1"><strong>Desempate:</strong> A igual puntaje, gana la regla escrita al final.</p>
+                <p class="mb-1"><strong>:is(), :not(), :has():</strong> Toman los puntos del selector más fuerte dentro de su paréntesis.</p>
+                <div class="bg-dark p-1 rounded text-center">
+                    <code style="color: #52EC3F">:is(h1, #titulo) = 100 pts</code>
+                </div>
+            </div>
+            <div class="col-6 col-sm-6 col-md-12 col-lg-12 col-xl-3 col-xxl-3 caja11 p-3 overflow-auto">
+                <h4 class="mb-2">Excepción: !important</h4>
+                <p class="mb-2">Comodín que rompe la cascada y la especificidad normal.</p>
+                <div class="bg-dark p-2 rounded mb-2 border border-warning">
+                    <code style="color: #52EC3F">color: red !important;</code>
+                </div>
+                <p class="text-warning mb-0"><strong>Advertencia:</strong> Evitar en código limpio; usar solo en casos extremos.</p>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
